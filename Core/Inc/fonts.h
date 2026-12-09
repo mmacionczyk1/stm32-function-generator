@@ -1,0 +1,219 @@
+#ifndef INC_FONTS_H_
+#define INC_FONTS_H_
+#include "stm32f4xx_hal.h"
+
+typedef struct
+{
+	uint8_t width;	// px
+	uint8_t height; // px
+	const uint8_t *data;
+} FontBmp;
+
+#define FONT_FIRST_CHAR ' '
+#define FONT_LAST_CHAR 'z'
+
+static const uint8_t bmp_SPACE[]       = {0x00, 0x00, 0x00};
+static const uint8_t bmp_EXCLAM[]      = {0x5F};
+static const uint8_t bmp_QUOTE[]       = {0x03, 0x00, 0x03};
+static const uint8_t bmp_HASH[]        = {0x14, 0x7F, 0x14, 0x7F, 0x14};
+static const uint8_t bmp_DOLLAR[]      = {0x24, 0x2A, 0x7F, 0x2A, 0x12};
+static const uint8_t bmp_PERCENT[]     = {0x23, 0x13, 0x08, 0x64, 0x62};
+static const uint8_t bmp_AMPERSAND[]   = {0x36, 0x49, 0x55, 0x22, 0x50};
+static const uint8_t bmp_APOSTROPHE[]  = {0x03};
+static const uint8_t bmp_LPAREN[]      = {0x1C, 0x22, 0x41};
+static const uint8_t bmp_RPAREN[]      = {0x41, 0x22, 0x1C};
+static const uint8_t bmp_ASTERISK[]    = {0x14, 0x08, 0x3E, 0x08, 0x14};
+static const uint8_t bmp_PLUS[]        = {0x08, 0x08, 0x3E, 0x08, 0x08};
+static const uint8_t bmp_COMMA[]       = {0x40, 0x20};
+static const uint8_t bmp_MINUS[]       = {0x08, 0x08, 0x08};
+static const uint8_t bmp_DOT[]         = {0x40};
+static const uint8_t bmp_SLASH[]       = {0x20, 0x10, 0x08, 0x04, 0x02};
+
+static const uint8_t bmp_0[]           = {0x3E, 0x45, 0x49, 0x51, 0x3E};
+static const uint8_t bmp_1[]           = {0x42, 0x7F, 0x40};
+static const uint8_t bmp_2[]           = {0x42, 0x61, 0x51, 0x49, 0x46};
+static const uint8_t bmp_3[]           = {0x21, 0x41, 0x45, 0x4B, 0x31};
+static const uint8_t bmp_4[]           = {0x18, 0x14, 0x12, 0x7F, 0x10};
+static const uint8_t bmp_5[]           = {0x27, 0x45, 0x45, 0x45, 0x39};
+static const uint8_t bmp_6[]           = {0x3C, 0x4A, 0x49, 0x49, 0x30};
+static const uint8_t bmp_7[]           = {0x01, 0x71, 0x09, 0x05, 0x03};
+static const uint8_t bmp_8[]           = {0x36, 0x49, 0x49, 0x49, 0x36};
+static const uint8_t bmp_9[]           = {0x06, 0x49, 0x49, 0x29, 0x1E};
+static const uint8_t bmp_COLON[]       = {0x36, 0x36};
+static const uint8_t bmp_SEMICOLON[]   = {0x56, 0x36};
+static const uint8_t bmp_LESS[]        = {0x08, 0x14, 0x22, 0x41};
+static const uint8_t bmp_EQUAL[]       = {0x14, 0x14, 0x14, 0x14, 0x14};
+static const uint8_t bmp_GREATER[]     = {0x41, 0x22, 0x14, 0x08};
+static const uint8_t bmp_QUESTION[]    = {0x02, 0x01, 0x51, 0x09, 0x06};
+static const uint8_t bmp_AT[]          = {0x32, 0x49, 0x79, 0x41, 0x3E};
+
+static const uint8_t bmp_A[] = {0x7C, 0x12, 0x11, 0x12, 0x7C};
+static const uint8_t bmp_B[] = {0x7F, 0x49, 0x49, 0x49, 0x36};
+static const uint8_t bmp_C[] = {0x3E, 0x41, 0x41, 0x41, 0x22};
+static const uint8_t bmp_D[] = {0x7F, 0x41, 0x41, 0x22, 0x1C};
+static const uint8_t bmp_E[] = {0x7F, 0x49, 0x49, 0x49, 0x41};
+static const uint8_t bmp_F[] = {0x7F, 0x09, 0x09, 0x09, 0x01};
+static const uint8_t bmp_G[] = {0x3E, 0x41, 0x49, 0x49, 0x7A};
+static const uint8_t bmp_H[] = {0x7F, 0x08, 0x08, 0x08, 0x7F};
+static const uint8_t bmp_I[] = {0x00, 0x41, 0x7F, 0x41, 0x00};
+static const uint8_t bmp_J[] = {0x20, 0x40, 0x41, 0x3F, 0x01};
+static const uint8_t bmp_K[] = {0x7F, 0x08, 0x14, 0x22, 0x41};
+static const uint8_t bmp_L[] = {0x7F, 0x40, 0x40, 0x40, 0x40};
+static const uint8_t bmp_M[] = {0x7F, 0x02, 0x04, 0x02, 0x7F};
+static const uint8_t bmp_N[] = {0x7F, 0x04, 0x08, 0x10, 0x7F};
+static const uint8_t bmp_O[] = {0x3E, 0x41, 0x41, 0x41, 0x3E};
+static const uint8_t bmp_P[] = {0x7F, 0x09, 0x09, 0x09, 0x06};
+static const uint8_t bmp_Q[] = {0x3E, 0x41, 0x51, 0x21, 0x5E};
+static const uint8_t bmp_R[] = {0x7F, 0x09, 0x19, 0x29, 0x46};
+static const uint8_t bmp_S[] = {0x46, 0x49, 0x49, 0x49, 0x31};
+static const uint8_t bmp_T[] = {0x01, 0x01, 0x7F, 0x01, 0x01};
+static const uint8_t bmp_U[] = {0x3F, 0x40, 0x40, 0x40, 0x3F};
+static const uint8_t bmp_V[] = {0x1F, 0x20, 0x40, 0x20, 0x1F};
+static const uint8_t bmp_W[] = {0x3F, 0x40, 0x38, 0x40, 0x3F};
+static const uint8_t bmp_X[] = {0x63, 0x14, 0x08, 0x14, 0x63};
+static const uint8_t bmp_Y[] = {0x07, 0x08, 0x70, 0x08, 0x07};
+static const uint8_t bmp_Z[] = {0x61, 0x51, 0x49, 0x45, 0x43};
+
+static const uint8_t bmp_LBRACKET[] = 	 {0x7F, 0x41, 0x41};
+static const uint8_t bmp_BACKSLASH[] = 	 {0x02, 0x04, 0x08, 0x10, 0x20};
+static const uint8_t bmp_RBRACKET[] =	 {0x41, 0x41, 0x7F};
+static const uint8_t bmp_CARET[] =		 {0x04, 0x02, 0x01, 0x02, 0x04};
+static const uint8_t bmp_UNDERSCORE[] =  {0x40, 0x40, 0x40, 0x40, 0x40};
+static const uint8_t bmp_GRAVE[] = 		 {0x01, 0x02, 0x04};
+
+static const uint8_t bmp_a[] = {0x20, 0x54, 0x54, 0x54, 0x78};
+static const uint8_t bmp_b[] = {0x7F, 0x48, 0x44, 0x44, 0x38};
+static const uint8_t bmp_c[] = {0x38, 0x44, 0x44, 0x44, 0x20};
+static const uint8_t bmp_d[] = {0x38, 0x44, 0x44, 0x48, 0x7F};
+static const uint8_t bmp_e[] = {0x38, 0x54, 0x54, 0x54, 0x18};
+static const uint8_t bmp_f[] = {0x08, 0x7E, 0x09, 0x01, 0x02};
+static const uint8_t bmp_g[] = {0x0C, 0x52, 0x52, 0x52, 0x3E};
+static const uint8_t bmp_h[] = {0x7F, 0x08, 0x04, 0x04, 0x78};
+static const uint8_t bmp_i[] = {0x7A};
+static const uint8_t bmp_j[] = {0x40, 0x3A};;
+static const uint8_t bmp_k[] = {0x7F, 0x10, 0x28, 0x44, 0x00};
+static const uint8_t bmp_l[] = {0x7F};
+static const uint8_t bmp_m[] = {0x7C, 0x04, 0x18, 0x04, 0x78};
+static const uint8_t bmp_n[] = {0x7C, 0x08, 0x04, 0x04, 0x78};
+static const uint8_t bmp_o[] = {0x38, 0x44, 0x44, 0x44, 0x38};
+static const uint8_t bmp_p[] = {0x7C, 0x14, 0x14, 0x14, 0x08};
+static const uint8_t bmp_q[] = {0x08, 0x14, 0x14, 0x14, 0x7C};
+static const uint8_t bmp_r[] = {0x7C, 0x08, 0x04, 0x04, 0x08};
+static const uint8_t bmp_s[] = {0x48, 0x54, 0x54, 0x54, 0x20};
+static const uint8_t bmp_t[] = {0x04, 0x7F, 0x04};
+static const uint8_t bmp_u[] = {0x3C, 0x40, 0x40, 0x20, 0x7C};
+static const uint8_t bmp_v[] = {0x1C, 0x20, 0x40, 0x20, 0x1C};
+static const uint8_t bmp_w[] = {0x3C, 0x40, 0x30, 0x40, 0x3C};
+static const uint8_t bmp_x[] = {0x44, 0x28, 0x10, 0x28, 0x44};
+static const uint8_t bmp_y[] = {0x0C, 0x50, 0x50, 0x50, 0x3C};
+static const uint8_t bmp_z[] = {0x44, 0x64, 0x54, 0x4C, 0x44};
+
+
+static const FontBmp chars[] =
+{
+	{3, 8, bmp_SPACE},
+	{1, 8, bmp_EXCLAM},
+	{3, 8, bmp_QUOTE},
+	{5, 8, bmp_HASH},
+	{5, 8, bmp_DOLLAR},
+	{5, 8, bmp_PERCENT},
+	{5, 8, bmp_AMPERSAND},
+	{1, 8, bmp_APOSTROPHE},
+	{3, 8, bmp_LPAREN},
+	{3, 8, bmp_RPAREN},
+	{5, 8, bmp_ASTERISK},
+	{5, 8, bmp_PLUS},
+	{2, 8, bmp_COMMA},
+	{3, 8, bmp_MINUS},
+	{1, 8, bmp_DOT},
+	{5, 8, bmp_SLASH},
+	{5, 8, bmp_0},
+	{3, 8, bmp_1},
+	{5, 8, bmp_2},
+	{5, 8, bmp_3},
+	{5, 8, bmp_4},
+	{5, 8, bmp_5},
+	{5, 8, bmp_6},
+	{5, 8, bmp_7},
+	{5, 8, bmp_8},
+	{5, 8, bmp_9},
+	{2, 8, bmp_COLON},
+	{2, 8, bmp_SEMICOLON},
+	{4, 8, bmp_LESS},
+	{5, 8, bmp_EQUAL},
+	{4, 8, bmp_GREATER},
+	{5, 8, bmp_QUESTION},
+	{5, 8, bmp_AT},
+    {5, 8, bmp_A},
+    {5, 8, bmp_B},
+	{5, 8, bmp_C},
+	{5, 8, bmp_D},
+	{5, 8, bmp_E},
+	{5, 8, bmp_F},
+	{5, 8, bmp_G},
+	{5, 8, bmp_H},
+	{5, 8, bmp_I},
+	{5, 8, bmp_J},
+	{5, 8, bmp_K},
+	{5, 8, bmp_L},
+	{5, 8, bmp_M},
+	{5, 8, bmp_N},
+	{5, 8, bmp_O},
+	{5, 8, bmp_P},
+	{5, 8, bmp_Q},
+	{5, 8, bmp_R},
+	{5, 8, bmp_S},
+	{5, 8, bmp_T},
+	{5, 8, bmp_U},
+	{5, 8, bmp_V},
+	{5, 8, bmp_W},
+	{5, 8, bmp_X},
+	{5, 8, bmp_Y},
+	{5, 8, bmp_Z},
+	{3, 8, bmp_LBRACKET},
+	{5, 8, bmp_BACKSLASH},
+	{3, 8, bmp_RBRACKET},
+	{5, 8, bmp_CARET},
+	{5, 8, bmp_UNDERSCORE},
+	{3, 8, bmp_GRAVE},
+	{5, 8, bmp_a},
+	{5, 8, bmp_b},
+	{5, 8, bmp_c},
+	{5, 8, bmp_d},
+	{5, 8, bmp_e},
+	{5, 8, bmp_f},
+	{5, 8, bmp_g},
+	{5, 8, bmp_h},
+	{1, 8, bmp_i},
+	{2, 8, bmp_j},
+	{5, 8, bmp_k},
+	{1, 8, bmp_l},
+	{5, 8, bmp_m},
+	{5, 8, bmp_n},
+	{5, 8, bmp_o},
+	{5, 8, bmp_p},
+	{5, 8, bmp_q},
+	{5, 8, bmp_r},
+	{5, 8, bmp_s},
+	{3, 8, bmp_t},
+	{5, 8, bmp_u},
+	{5, 8, bmp_v},
+	{5, 8, bmp_w},
+	{5, 8, bmp_x},
+	{5, 8, bmp_y},
+	{5, 8, bmp_z},
+};
+
+
+const FontBmp* get_char_bmp(uint8_t ch)
+{
+	if (FONT_FIRST_CHAR <= ch && ch <= FONT_LAST_CHAR)
+	{
+		return &chars[ch - FONT_FIRST_CHAR];
+	}
+	return NULL;
+}
+
+
+
+#endif /* INC_FONTS_H_ */
