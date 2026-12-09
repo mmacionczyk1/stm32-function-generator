@@ -25,9 +25,6 @@ The goal of the project is a DDS function generator, featuring parameter control
 - **OLED User Interface**: Display of active waveform parameters.
 - **Output Signal**: Output generation via built-in DAC.
 
-### Optional Features
-
-- ** bbb ** 
 ### Technical Requirements
 - **Input interfaces:**
   - Control: Quadrature rotary encoder with integrated push button
@@ -36,24 +33,3 @@ The goal of the project is a DDS function generator, featuring parameter control
     - Display interface: SH1106 OLED display over I2C 
 
 
-## 4. System Architecture
-
-Provide a block diagram of the proposed system.
-
-Describe the main HDL modules, their responsibilities,
-and the interfaces between them.
-
-| Module | Description |
-|---|---|
-| `top` | Top-level module |
-
-
-## 7. References and External Resources
-
-List all external resources used in the project:
-
-- Documentation and datasheets
-- Application notes
-- Tutorials
-- External HDL modules and IP cores
-- Other relevant sources
