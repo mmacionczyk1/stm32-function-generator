@@ -1,0 +1,28 @@
+/Debug/
+/Release/
+/Makefile
+/Makefile.debug
+/Makefile.release
+
+/.metadata/
+/*.launch
+
+*.o
+*.d
+*.elf
+*.map
+*.axf
+*.bin
+*.hex
+
+*~
+*.swp
+*.swo
+*.bak
+*.log
+
+# .settings/
+# .project
+# .cproject
+
+*.ioc.backup
