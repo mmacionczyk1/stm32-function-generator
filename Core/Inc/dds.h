@@ -2,8 +2,6 @@
 #define INC_DDS_H_
 
 
-
-
 typedef enum
 {
 	SHAPE_SINE,
@@ -33,7 +31,8 @@ typedef struct
 
 typedef struct
 {
-	uint16_t decay;
+	uint32_t decay; // 0.001 * % /ms
+	uint32_t refresh_period; // us
 } damped_sine_params_t;
 
 
